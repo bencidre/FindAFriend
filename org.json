@@ -1,0 +1,12 @@
+{
+  "name": "ONG Patinhas",
+  "email": "contato@patinhas.org",
+  "password": "123456",
+  "whatsapp": "11988887777",
+  "street": "Rua A",
+  "number": "100",
+  "neighborhood": "Centro",
+  "city": "São Paulo",
+  "state": "SP",
+  "cep": "01000-000"
+}

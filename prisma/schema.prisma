@@ -1,0 +1,76 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Age {
+  BABY
+  YOUNG
+  ADULT
+  SENIOR
+}
+
+enum EnergyLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum Size {
+  SMALL
+  MEDIUM
+  LARGE
+  GIANT
+}
+
+enum Independence {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model Org {
+  id             String  @id @default(uuid())
+  name           String
+  email          String  @unique
+  passwordHash   String
+  whatsapp       String
+
+  // endereço (regra: ORG precisa ter endereço)
+  street         String
+  number         String
+  neighborhood   String
+  city           String
+  state          String
+  cep            String
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  pets           Pet[]
+}
+
+model Pet {
+  id             String  @id @default(uuid())
+  name           String
+  description    String?
+  age            Age
+  size           Size
+  energy         EnergyLevel
+  independence   Independence
+  environment    String?   // ex: 'apartment', 'house'
+
+  // regra: pet ligado à ORG
+  orgId          String
+  org            Org       @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([orgId])
+  @@index([createdAt])
+}
